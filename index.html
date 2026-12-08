@@ -165,7 +165,18 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 </section>
 
 <footer>© Sachin · Delhi NCR · Available for travel</footer>
+<script data-goatcounter="https://vibewithsachin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
+  function track(name) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: name, title: name, event: true });
+    }
+  }
+
+  for (const link of document.querySelectorAll("a.btn, #videos a[href*='instagram']")) {
+    link.addEventListener("click", () => track("click: " + link.textContent.trim().replace(/\s*\u2192$/, "")));
+  }
+
   const themeToggle = document.getElementById("themeToggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -190,8 +201,15 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   const portfolioVideos = document.querySelectorAll("video");
 
   for (const video of portfolioVideos) {
+    let counted = false;
     video.addEventListener("play", () => {
       if (video.paused) return;
+
+      if (!counted) {
+        counted = true;
+        const caption = video.closest("figure, .featured-wrap").querySelector("figcaption, .cap");
+        track("play: " + caption.textContent.split(" \u00b7 ")[0].trim());
+      }
 
       for (const other of portfolioVideos) {
         if (other !== video && !other.paused) other.pause();
